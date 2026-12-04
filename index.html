@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RYZO | DonutSMP</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
@@ -35,6 +36,13 @@ a {
     text-decoration:none;
     color:inherit;
 }
+
+button {
+    font-family:inherit;
+    cursor:pointer;
+}
+
+/* NAVIGATION */
 
 header {
     height:85px;
@@ -84,6 +92,8 @@ nav a:hover {
     border-radius:7px;
     font-weight:800;
 }
+
+/* HERO */
 
 .hero {
     min-height:780px;
@@ -162,7 +172,7 @@ h1 {
     font-weight:800;
     transition:.3s;
     display:inline-block;
-    cursor:pointer;
+    border:0;
 }
 
 .button-primary {
@@ -173,11 +183,14 @@ h1 {
 .button-secondary {
     border:1px solid var(--border);
     background:var(--panel);
+    color:white;
 }
 
 .button:hover {
     transform:translateY(-4px);
 }
+
+/* SKIN MINECRAFT 3D */
 
 .character {
     width:420px;
@@ -209,6 +222,8 @@ h1 {
     pointer-events:none;
 }
 
+/* SECTIONS */
+
 .section {
     padding:110px 9%;
 }
@@ -235,6 +250,8 @@ h1 {
     max-width:600px;
     margin-bottom:45px;
 }
+
+/* ABOUT */
 
 .about-grid {
     display:grid;
@@ -283,6 +300,8 @@ h1 {
 .profile small {
     color:var(--red);
 }
+
+/* DONUT SMP */
 
 .minecraft {
     background:linear-gradient(120deg,#121b12,#0d100e);
@@ -335,6 +354,8 @@ h1 {
     font-size:11px;
 }
 
+/* RESEAUX */
+
 .social-grid {
     display:grid;
     grid-template-columns:repeat(3,1fr);
@@ -375,135 +396,96 @@ h1 {
     font-weight:800;
 }
 
-.contact {
-    text-align:center;
-    background:radial-gradient(ellipse at center,rgba(229,57,53,.08),transparent 65%);
+/* GALERIE */
+
+.gallery-section {
+    background:linear-gradient(120deg,#111512,#0c100d);
 }
 
-.contact .section-subtitle {
-    margin:0 auto 30px;
-}
-
-footer {
-    padding:35px 9%;
+.gallery-intro {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    border-top:1px solid var(--border);
-    color:var(--muted);
-    font-size:11px;
+    flex-wrap:wrap;
     gap:20px;
 }
 
-.reveal {
-    opacity:0;
-    transform:translateY(25px);
-    transition:.8s;
+.gallery-preview {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:30px;
 }
 
-.reveal.visible {
-    opacity:1;
-    transform:translateY(0);
-}
-
-/* BOUTON GALERIE SUR LA PAGE PRINCIPALE */
-
-.gallery-launch {
-    display:flex;
-    justify-content:center;
-    padding:55px 9%;
-    background:#0d100e;
-}
-
-.gallery-launch-button {
-    border:1px solid rgba(229,57,53,.5);
-    background:rgba(229,57,53,.1);
-    color:white;
-    padding:19px 35px;
-    border-radius:8px;
-    font-weight:900;
-    font-size:14px;
-    letter-spacing:1px;
+.gallery-preview img {
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    border-radius:10px;
+    border:1px solid var(--border);
     cursor:pointer;
     transition:.3s;
 }
 
-.gallery-launch-button:hover {
-    background:var(--red);
-    transform:translateY(-4px);
+.gallery-preview img:hover {
+    transform:scale(1.025);
+    border-color:var(--red);
 }
 
-/* FENETRE DE LA GALERIE */
+/* FENETRE GALERIE */
 
 .gallery-modal {
     display:none;
     position:fixed;
     inset:0;
-    z-index:300;
-    background:#090b0a;
+    background:rgba(0,0,0,.96);
+    z-index:500;
+    padding:35px 5%;
     overflow-y:auto;
-    padding:100px 9% 60px;
 }
 
-.gallery-modal.open {
+.gallery-modal.active {
     display:block;
-    animation:galleryFade .25s ease;
 }
 
-@keyframes galleryFade {
-    from {opacity:0; transform:translateY(10px);}
-    to {opacity:1; transform:translateY(0);}
-}
-
-.gallery-header {
+.gallery-top {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    gap:20px;
-    margin-bottom:35px;
+    margin-bottom:30px;
 }
 
-.gallery-close {
-    position:fixed;
-    top:20px;
-    right:25px;
-    z-index:320;
-    width:48px;
-    height:48px;
-    border:none;
-    border-radius:50%;
-    background:var(--red);
+.gallery-top h2 {
+    font-size:28px;
+}
+
+.close-button {
+    background:var(--panel);
     color:white;
-    font-size:29px;
-    cursor:pointer;
-    transition:.2s;
-}
-
-.gallery-close:hover {
-    transform:rotate(90deg);
-    background:#ff514d;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:12px 17px;
+    font-size:18px;
 }
 
 .gallery-filters {
     display:flex;
-    gap:12px;
+    gap:10px;
     flex-wrap:wrap;
-    margin-bottom:30px;
+    margin-bottom:25px;
 }
 
-.gallery-filter {
-    border:1px solid var(--border);
+.filter-button {
     background:var(--panel);
     color:var(--muted);
-    padding:12px 22px;
-    border-radius:6px;
+    border:1px solid var(--border);
+    padding:11px 18px;
+    border-radius:7px;
+    font-size:11px;
     font-weight:800;
-    cursor:pointer;
-    transition:.2s;
 }
 
-.gallery-filter.active,
-.gallery-filter:hover {
+.filter-button.active {
     background:var(--red);
     color:white;
     border-color:var(--red);
@@ -512,71 +494,54 @@ footer {
 .gallery-grid {
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:20px;
+    gap:18px;
 }
 
 .gallery-item {
-    position:relative;
+    background:var(--panel);
     border:1px solid var(--border);
     border-radius:10px;
     overflow:hidden;
-    background:var(--panel);
-    cursor:pointer;
-    transition:.3s;
-}
-
-.gallery-item:hover {
-    transform:translateY(-5px);
-    border-color:var(--red);
 }
 
 .gallery-item img {
-    display:block;
     width:100%;
-    aspect-ratio:16/10;
+    height:220px;
     object-fit:cover;
-}
-
-.gallery-caption {
-    padding:16px;
-}
-
-.gallery-caption strong {
     display:block;
-    font-size:14px;
-    margin-bottom:6px;
+    cursor:pointer;
 }
 
-.gallery-caption small {
+.gallery-item-info {
+    padding:15px;
+}
+
+.gallery-item-info h3 {
+    font-size:14px;
+    margin-bottom:7px;
+}
+
+.gallery-item-info span {
     color:var(--red);
     font-size:10px;
-    font-weight:900;
-    letter-spacing:1px;
+    font-weight:800;
+    text-transform:uppercase;
 }
 
-.gallery-empty {
-    color:var(--muted);
-    padding:50px 20px;
-    text-align:center;
-    border:1px dashed var(--border);
-    border-radius:10px;
-    grid-column:1/-1;
-}
-
-/* AGRANDISSEMENT DES SCREENS */
+/* AGRANDIR UNE IMAGE */
 
 .lightbox {
     display:none;
     position:fixed;
     inset:0;
-    z-index:400;
-    background:rgba(0,0,0,.94);
+    z-index:700;
+    background:rgba(0,0,0,.96);
     align-items:center;
     justify-content:center;
     padding:30px;
 }
 
-.lightbox.open {
+.lightbox.active {
     display:flex;
 }
 
@@ -591,15 +556,50 @@ footer {
     position:absolute;
     top:20px;
     right:25px;
-    background:var(--red);
-    border:none;
+    background:none;
     color:white;
-    font-size:28px;
-    width:45px;
-    height:45px;
-    border-radius:50%;
-    cursor:pointer;
+    border:0;
+    font-size:35px;
 }
+
+/* CONTACT */
+
+.contact {
+    text-align:center;
+    background:radial-gradient(ellipse at center,rgba(229,57,53,.08),transparent 65%);
+}
+
+.contact .section-subtitle {
+    margin:0 auto 30px;
+}
+
+/* FOOTER */
+
+footer {
+    padding:35px 9%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid var(--border);
+    color:var(--muted);
+    font-size:11px;
+    gap:20px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity:0;
+    transform:translateY(25px);
+    transition:.8s;
+}
+
+.reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* RESPONSIVE */
 
 @media(max-width:850px) {
     header {
@@ -607,7 +607,7 @@ footer {
     }
 
     nav {
-        gap:10px;
+        gap:13px;
     }
 
     nav a:not(.nav-button) {
@@ -637,12 +637,18 @@ footer {
         padding:75px 6%;
     }
 
-    .about-grid,.donut-content {
+    .about-grid,
+    .donut-content {
         grid-template-columns:1fr;
     }
 
     .social-grid {
         grid-template-columns:1fr;
+    }
+
+    .gallery-preview,
+    .gallery-grid {
+        grid-template-columns:repeat(2,1fr);
     }
 
     .donut-content {
@@ -653,28 +659,20 @@ footer {
         flex-direction:column;
         text-align:center;
     }
-
-    .gallery-modal {
-        padding:90px 6% 40px;
-    }
-
-    .gallery-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
 }
 
 @media(max-width:520px) {
+    .gallery-preview,
     .gallery-grid {
         grid-template-columns:1fr;
     }
 
-    .gallery-header {
-        flex-direction:column;
-        align-items:flex-start;
-    }
-
     h1 {
         letter-spacing:-4px;
+    }
+
+    .stats {
+        grid-template-columns:1fr;
     }
 }
 
@@ -690,6 +688,8 @@ footer {
 
 <body>
 
+<!-- NAVIGATION -->
+
 <header>
     <a href="#" class="logo">RYZO<span>.</span></a>
 
@@ -697,7 +697,10 @@ footer {
         <a href="#about">À propos</a>
         <a href="#minecraft">DonutSMP</a>
         <a href="#socials">Réseaux</a>
-        <button class="nav-button" id="open-gallery-nav">GALERIE ↗</button>
+
+        <!-- BOUTON GALERIE : MEME STYLE QUE LES AUTRES LIENS -->
+        <a href="#" id="open-gallery-nav">Galerie</a>
+
         <a href="#contact" class="nav-button">Me contacter ↗</a>
     </nav>
 </header>
@@ -705,7 +708,9 @@ footer {
 <!-- HERO -->
 
 <section class="hero">
+
     <div class="hero-content">
+
         <div class="tag">
             <div class="tag-dot"></div>
             MINECRAFT CONTENT CREATOR
@@ -720,6 +725,7 @@ footer {
         </p>
 
         <div class="hero-buttons">
+
             <a href="#minecraft" class="button button-primary">
                 DÉCOUVRIR MON UNIVERS ↗
             </a>
@@ -727,21 +733,29 @@ footer {
             <a href="#about" class="button button-secondary">
                 EN SAVOIR PLUS
             </a>
+
         </div>
+
     </div>
 
     <div class="character">
+
         <canvas id="skin-canvas"></canvas>
+
         <div class="skin-loading" id="skin-loading">
             LOADING SKIN...
         </div>
+
     </div>
+
 </section>
 
 <!-- ABOUT -->
 
 <section class="section reveal" id="about">
+
     <div class="section-label">01 / ABOUT ME</div>
+
     <h2 class="section-title">Qui suis-je ?</h2>
 
     <p class="section-subtitle">
@@ -750,8 +764,11 @@ footer {
     </p>
 
     <div class="about-grid">
+
         <div class="card">
+
             <div class="profile">
+
                 <img
                     src="https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/231c3139948bbc059bb411f5a749d9a7~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=10399&refresh_token=dd2ee25e&x-expires=1796454000&x-signature=QZ7l2i4PD5NPIeAF6THpZwq%2Bnbc%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=useast2b"
                     alt="Avatar Ryzo"
@@ -761,6 +778,7 @@ footer {
                     <h3>RYZO</h3>
                     <small>@Ryzo_59</small>
                 </div>
+
             </div>
 
             <p style="margin-top:25px">
@@ -768,9 +786,11 @@ footer {
                 meilleurs moments. Mon objectif : développer mon
                 univers et ma communauté.
             </p>
+
         </div>
 
         <div class="card">
+
             <h3>Mes passions</h3>
 
             <p>
@@ -779,15 +799,21 @@ footer {
                 🎥 TikTok, YouTube et création de contenu<br><br>
                 💻 Informatique et cybersécurité
             </p>
+
         </div>
+
     </div>
+
 </section>
 
 <!-- DONUT SMP -->
 
 <section class="section minecraft reveal" id="minecraft">
+
     <div class="donut-content">
+
         <div>
+
             <div class="section-label">02 / MY MINECRAFT JOURNEY</div>
 
             <h2 class="section-title">
@@ -801,6 +827,7 @@ footer {
             </p>
 
             <div class="stats">
+
                 <div class="stat">
                     <strong>3B+</strong>
                     <small>DONATIONS RECEIVED</small>
@@ -817,29 +844,28 @@ footer {
                     <strong>À MODIFIER $</strong>
                     <small>SOLDE ACTUEL</small>
                 </div>
+
             </div>
+
         </div>
 
         <div class="donut-logo">
+
             <img
                 src="https://website.donutsmp.org/logo.png"
                 alt="DonutSMP logo"
             >
+
         </div>
+
     </div>
-</section>
 
-<!-- BOUTON QUI OUVRE LA GALERIE -->
-
-<section class="gallery-launch">
-    <button class="gallery-launch-button" id="open-gallery-main">
-        <span>▣</span> OUVRIR MA GALERIE DE SCREENS ↗
-    </button>
 </section>
 
 <!-- SOCIALS -->
 
 <section class="section reveal" id="socials">
+
     <div class="section-label">03 / FOLLOW MY JOURNEY</div>
 
     <h2 class="section-title">Retrouve-moi.</h2>
@@ -850,6 +876,7 @@ footer {
     </p>
 
     <div class="social-grid">
+
         <a class="social-card"
            href="https://www.tiktok.com/@ryzo_59_"
            target="_blank"
@@ -859,6 +886,7 @@ footer {
             <h3>TikTok</h3>
             <p>Mes vidéos et mes meilleurs moments.</p>
             <span>VISITER MON TIKTOK ↗</span>
+
         </a>
 
         <a class="social-card"
@@ -870,6 +898,7 @@ footer {
             <h3>YouTube</h3>
             <p>Retrouve mes vidéos et mes aventures.</p>
             <span>VISITER MA CHAÎNE ↗</span>
+
         </a>
 
         <a class="social-card"
@@ -881,14 +910,88 @@ footer {
             <h3>Discord</h3>
             <p>Rejoins la communauté et découvre La Ryzox.</p>
             <span>REJOINDRE DISCORD ↗</span>
+
         </a>
+
     </div>
+
 </section>
+
+<!-- GALERIE -->
+
+<section class="section gallery-section reveal" id="gallery">
+
+    <div class="section-label">04 / MY BEST MOMENTS</div>
+
+    <div class="gallery-intro">
+
+        <div>
+            <h2 class="section-title">Ma galerie.</h2>
+
+            <p class="section-subtitle" style="margin-bottom:0">
+                Retrouve mes meilleurs screens et mes captures Medal.
+            </p>
+        </div>
+
+        <button class="button button-primary" id="open-gallery-main">
+            OUVRIR MA GALERIE ↗
+        </button>
+
+    </div>
+
+    <div class="gallery-preview" id="gallery-preview"></div>
+
+</section>
+
+<!-- FENETRE GALERIE -->
+
+<div class="gallery-modal" id="gallery-modal">
+
+    <div class="gallery-top">
+
+        <h2>GALERIE <span style="color:var(--red)">RYZO.</span></h2>
+
+        <button class="close-button" id="close-gallery">
+            ✕
+        </button>
+
+    </div>
+
+    <div class="gallery-filters">
+
+        <button class="filter-button active" data-filter="all">
+            TOUS
+        </button>
+
+        <button class="filter-button" data-filter="screen">
+            SCREENS
+        </button>
+
+        <button class="filter-button" data-filter="medal">
+            MEDAL
+        </button>
+
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid"></div>
+
+</div>
+
+<!-- AGRANDISSEMENT IMAGE -->
+
+<div class="lightbox" id="lightbox">
+
+    <button class="lightbox-close" id="lightbox-close">×</button>
+
+    <img id="lightbox-image" src="" alt="Image agrandie">
+
+</div>
 
 <!-- CONTACT -->
 
 <section class="section contact reveal" id="contact">
-    <div class="section-label">04 / NEXT LEVEL</div>
+
+    <div class="section-label">05 / NEXT LEVEL</div>
 
     <h2 class="section-title">
         SEE YOU <span style="color:var(--red)">IN GAME.</span>
@@ -904,49 +1007,22 @@ footer {
        rel="noopener noreferrer">
         SUIVRE MON AVENTURE ↗
     </a>
+
 </section>
 
+<!-- FOOTER -->
+
 <footer>
+
     <div class="logo">RYZO<span>.</span></div>
+
     <p>© 2026 RYZO — ALL RIGHTS RESERVED</p>
+
     <p>NOT AN OFFICIAL DONUTSMP WEBSITE</p>
+
 </footer>
 
-<!-- FENETRE GALERIE : CACHEE AU DEPART -->
-
-<div class="gallery-modal" id="gallery-modal" aria-hidden="true">
-
-    <button class="gallery-close" id="close-gallery" aria-label="Fermer">
-        ×
-    </button>
-
-    <div class="gallery-header">
-        <div>
-            <div class="section-label">RYZO / MY COLLECTION</div>
-            <h2 class="section-title">Ma galerie<span style="color:var(--red)">.</span></h2>
-            <p class="section-subtitle">
-                Retrouve ici mes meilleurs screens et mes captures Medal.
-            </p>
-        </div>
-    </div>
-
-    <div class="gallery-filters">
-        <button class="gallery-filter active" data-filter="all">TOUS</button>
-        <button class="gallery-filter" data-filter="screen">SCREENS</button>
-        <button class="gallery-filter" data-filter="medal">MEDAL</button>
-    </div>
-
-    <div class="gallery-grid" id="gallery-grid"></div>
-</div>
-
-<!-- IMAGE EN GRAND -->
-
-<div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightbox-close">×</button>
-    <img id="lightbox-image" src="" alt="Screen agrandi">
-</div>
-
-<!-- JAVASCRIPT -->
+<!-- SCRIPTS -->
 
 <script type="module">
 
@@ -958,99 +1034,151 @@ import {
 const canvas = document.getElementById("skin-canvas");
 const loading = document.getElementById("skin-loading");
 
+/* SKIN ACTUALISE A CHAQUE CHARGEMENT */
+
 try {
+
+    const skinUrl =
+        "https://mc-heads.net/skin/Ryzo_59?v=" + Date.now();
+
     const viewer = new SkinViewer({
         canvas: canvas,
         width: 420,
         height: 500,
-        skin: "https://mc-heads.net/skin/Ryzo_59"
+        skin: skinUrl
     });
 
     viewer.animation = new WalkingAnimation();
     viewer.animation.speed = 0.7;
+
     viewer.autoRotate = true;
     viewer.autoRotateSpeed = 0.5;
+
     viewer.camera.position.set(30, 20, 50);
     viewer.zoom = 0.85;
 
     loading.style.display = "none";
 
     window.addEventListener("resize", () => {
+
         const width = canvas.parentElement.clientWidth;
         const height = canvas.parentElement.clientHeight;
+
         viewer.setSize(width, height);
+
     });
 
 } catch(error) {
+
     loading.textContent = "IMPOSSIBLE DE CHARGER LE SKIN";
+
     console.error("Erreur SkinView3D :", error);
+
 }
 
-/* ANIMATIONS DES SECTIONS */
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if(entry.isIntersecting) {
-            entry.target.classList.add("visible");
-        }
-    });
-}, {threshold:0.12});
-
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-});
-
-/* =====================================
-   CONFIGURATION DE LA GALERIE
-
-   AJOUTE TES IMAGES DANS LE DOSSIER images
-   ===================================== */
+/* GALERIE : AJOUTE TES IMAGES ICI */
 
 const galleryImages = [
 
-    // EXEMPLE SCREEN :
-    // {
-    //     image: "images/screen1.png",
-    //     title: "Mon meilleur screen",
-    //     category: "screen"
-    // },
+    /*
+    EXEMPLE SCREEN :
 
-    // EXEMPLE MEDAL :
-    // {
-    //     image: "images/medal1.png",
-    //     title: "Mon meilleur moment Medal",
-    //     category: "medal"
-    // },
+    {
+        image: "images/screen1.png",
+        title: "Mon premier screen",
+        category: "screen"
+    },
+
+    EXEMPLE MEDAL :
+
+    {
+        image: "images/medal1.jpg",
+        title: "Mon meilleur clip",
+        category: "medal"
+    }
+
+    */
 
 ];
 
-/* OUVERTURE ET FERMETURE */
+/* ELEMENTS DE LA GALERIE */
 
 const galleryModal = document.getElementById("gallery-modal");
+const galleryGrid = document.getElementById("gallery-grid");
+const galleryPreview = document.getElementById("gallery-preview");
+
+const openGalleryNav = document.getElementById("open-gallery-nav");
+const openGalleryMain = document.getElementById("open-gallery-main");
+const closeGallery = document.getElementById("close-gallery");
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const lightboxClose = document.getElementById("lightbox-close");
+
+/* OUVRIR / FERMER */
 
 function openGallery() {
-    galleryModal.classList.add("open");
-    galleryModal.setAttribute("aria-hidden", "false");
+    galleryModal.classList.add("active");
     document.body.style.overflow = "hidden";
-    renderGallery("all");
 }
 
-function closeGallery() {
-    galleryModal.classList.remove("open");
-    galleryModal.setAttribute("aria-hidden", "true");
+function closeGalleryModal() {
+    galleryModal.classList.remove("active");
     document.body.style.overflow = "";
-    closeLightbox();
 }
 
-document.getElementById("open-gallery-nav").addEventListener("click", openGallery);
-document.getElementById("open-gallery-main").addEventListener("click", openGallery);
-document.getElementById("close-gallery").addEventListener("click", closeGallery);
+openGalleryNav.addEventListener("click", (event) => {
+    event.preventDefault();
+    openGallery();
+});
+
+openGalleryMain.addEventListener("click", openGallery);
+
+closeGallery.addEventListener("click", closeGalleryModal);
+
+galleryModal.addEventListener("click", (event) => {
+    if (event.target === galleryModal) {
+        closeGalleryModal();
+    }
+});
 
 /* AFFICHAGE DES IMAGES */
 
-const galleryGrid = document.getElementById("gallery-grid");
+function createGalleryItem(item) {
 
-function renderGallery(filter) {
+    const element = document.createElement("div");
+    element.className = "gallery-item";
+
+    const image = document.createElement("img");
+    image.src = item.image;
+    image.alt = item.title;
+    image.loading = "lazy";
+
+    image.addEventListener("click", () => {
+        lightboxImage.src = item.image;
+        lightbox.classList.add("active");
+    });
+
+    const info = document.createElement("div");
+    info.className = "gallery-item-info";
+
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+
+    const category = document.createElement("span");
+    category.textContent =
+        item.category === "medal" ? "MEDAL" : "SCREEN";
+
+    info.appendChild(title);
+    info.appendChild(category);
+
+    element.appendChild(image);
+    element.appendChild(info);
+
+    return element;
+}
+
+function displayGallery(filter = "all") {
 
     galleryGrid.innerHTML = "";
 
@@ -1058,106 +1186,119 @@ function renderGallery(filter) {
         return filter === "all" || item.category === filter;
     });
 
-    if(filteredImages.length === 0) {
-        galleryGrid.innerHTML = `
-            <div class="gallery-empty">
-                <h3>Aucun screen pour le moment</h3>
-                <p style="margin-top:10px">
-                    Ajoute tes images dans le tableau galleryImages du code.
-                </p>
-            </div>
-        `;
+    if (filteredImages.length === 0) {
+
+        const message = document.createElement("p");
+        message.className = "empty-message";
+        message.textContent = "Aucune image dans cette catégorie pour le moment.";
+
+        galleryGrid.appendChild(message);
         return;
+
     }
 
     filteredImages.forEach(item => {
-
-        const card = document.createElement("div");
-        card.className = "gallery-item";
-
-        const img = document.createElement("img");
-        img.src = item.image;
-        img.alt = item.title;
-        img.loading = "lazy";
-
-        const caption = document.createElement("div");
-        caption.className = "gallery-caption";
-
-        const title = document.createElement("strong");
-        title.textContent = item.title;
-
-        const category = document.createElement("small");
-        category.textContent = item.category === "medal" ? "MEDAL" : "SCREEN";
-
-        caption.appendChild(title);
-        caption.appendChild(category);
-
-        card.appendChild(img);
-        card.appendChild(caption);
-
-        card.addEventListener("click", () => {
-            openLightbox(item.image);
-        });
-
-        img.addEventListener("error", () => {
-            img.alt = "Image introuvable : " + item.image;
-        });
-
-        galleryGrid.appendChild(card);
+        galleryGrid.appendChild(createGalleryItem(item));
     });
+
 }
+
+/* APERCU SUR LA PAGE */
+
+function displayPreview() {
+
+    galleryPreview.innerHTML = "";
+
+    galleryImages.slice(0, 3).forEach(item => {
+
+        const image = document.createElement("img");
+
+        image.src = item.image;
+        image.alt = item.title;
+        image.loading = "lazy";
+
+        image.addEventListener("click", () => {
+
+            lightboxImage.src = item.image;
+            lightbox.classList.add("active");
+
+        });
+
+        galleryPreview.appendChild(image);
+
+    });
+
+}
+
+displayGallery();
+displayPreview();
 
 /* FILTRES */
 
-document.querySelectorAll(".gallery-filter").forEach(button => {
+document.querySelectorAll(".filter-button").forEach(button => {
 
     button.addEventListener("click", () => {
 
-        document.querySelectorAll(".gallery-filter").forEach(btn => {
+        document.querySelectorAll(".filter-button").forEach(btn => {
             btn.classList.remove("active");
         });
 
         button.classList.add("active");
 
-        renderGallery(button.dataset.filter);
+        displayGallery(button.dataset.filter);
+
     });
+
 });
 
 /* LIGHTBOX */
 
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightbox-image");
-
-function openLightbox(src) {
-    lightboxImage.src = src;
-    lightbox.classList.add("open");
-}
-
 function closeLightbox() {
-    lightbox.classList.remove("open");
+
+    lightbox.classList.remove("active");
     lightboxImage.src = "";
+
 }
 
-document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+lightboxClose.addEventListener("click", closeLightbox);
 
-lightbox.addEventListener("click", event => {
-    if(event.target === lightbox) {
+lightbox.addEventListener("click", (event) => {
+
+    if (event.target === lightbox) {
         closeLightbox();
     }
+
 });
 
-/* TOUCHE ECHAP */
+/* FERMER AVEC ECHAP */
 
-document.addEventListener("keydown", event => {
+document.addEventListener("keydown", (event) => {
 
-    if(event.key === "Escape") {
+    if (event.key === "Escape") {
 
-        if(lightbox.classList.contains("open")) {
-            closeLightbox();
-        } else if(galleryModal.classList.contains("open")) {
-            closeGallery();
-        }
+        closeGalleryModal();
+        closeLightbox();
+
     }
+
+});
+
+/* ANIMATIONS */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+
+    });
+
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
 });
 
 </script>
