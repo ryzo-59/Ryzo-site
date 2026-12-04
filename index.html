@@ -936,57 +936,86 @@ import {
 const canvas = document.getElementById("skin-canvas");
 const loading = document.getElementById("skin-loading");
 
-/* SKIN MINECRAFT RYZO - TEXTURE NAMEMC */
+/* =====================================
+   SKIN MINECRAFT RYZO
+   3 SOURCES DE SECOURS
+===================================== */
 
-const skinUrl = "https://s.namemc.com/i/8233d6fbd096425b.png";
+const skinSources = [
+    "https://s.namemc.com/i/8233d6fbd096425b.png",
+    "https://mc-heads.net/skin/Ryzo_59",
+    "https://minotar.net/skin/Ryzo_59"
+];
 
-let viewer;
+let viewer = null;
 
 async function loadMinecraftSkin() {
 
-    try {
+    viewer = new SkinViewer({
+        canvas: canvas,
+        width: 420,
+        height: 500
+    });
 
-        viewer = new SkinViewer({
-            canvas: canvas,
-            width: 420,
-            height: 500,
-            enableControls: true
-        });
+    viewer.camera.position.set(30, 20, 50);
+    viewer.zoom = 0.85;
 
-        // Chargement de la texture NameMC
-        await viewer.loadSkin(skinUrl);
+    let loaded = false;
 
-        // Animation de marche originale
-        viewer.animation = new WalkingAnimation();
-        viewer.animation.speed = 0.7;
+    for (const skinUrl of skinSources) {
 
-        // Rotation automatique
-        viewer.autoRotate = true;
-        viewer.autoRotateSpeed = 0.5;
+        try {
 
-        // Caméra
-        viewer.camera.position.set(30, 20, 50);
-        viewer.zoom = 0.85;
+            loading.textContent = "LOADING SKIN...";
 
-        // Afficher le personnage
-        loading.style.display = "none";
+            console.log("Tentative :", skinUrl);
 
-        console.log("Skin de Ryzo chargé avec succès !");
+            await viewer.loadSkin(skinUrl);
 
-    } catch(error) {
+            loaded = true;
 
-        loading.textContent = "IMPOSSIBLE DE CHARGER LE SKIN";
+            console.log("Skin chargé :", skinUrl);
 
-        console.error("Erreur SkinView3D :", error);
+            break;
+
+        } catch(error) {
+
+            console.error(
+                "Échec de cette source :",
+                skinUrl,
+                error
+            );
+
+        }
 
     }
 
+    if (!loaded) {
+
+        loading.textContent = "IMPOSSIBLE DE CHARGER LE SKIN";
+
+        console.error("Toutes les sources du skin ont échoué.");
+
+        return;
+
+    }
+
+    // Animation de marche originale
+    viewer.animation = new WalkingAnimation();
+    viewer.animation.speed = 0.7;
+
+    // Rotation automatique
+    viewer.autoRotate = true;
+    viewer.autoRotateSpeed = 0.5;
+
+    loading.style.display = "none";
+
 }
 
-// Démarrer le chargement
+// Lancer le chargement
 loadMinecraftSkin();
 
-/* ADAPTATION DE LA TAILLE */
+/* REDIMENSIONNEMENT */
 
 window.addEventListener("resize", () => {
 
@@ -999,7 +1028,10 @@ window.addEventListener("resize", () => {
 
 });
 
-/* GALERIE : AJOUTE TES IMAGES ICI */
+/* =====================================
+   GALERIE
+   AJOUTE TES IMAGES ICI
+===================================== */
 
 const galleryImages = [
 
@@ -1019,6 +1051,7 @@ const galleryImages = [
         title: "Mon meilleur clip",
         category: "medal"
     }
+
     */
 
 ];
@@ -1064,7 +1097,7 @@ galleryModal.addEventListener("click", (event) => {
     }
 });
 
-/* AFFICHAGE DES IMAGES */
+/* CREATION DES IMAGES */
 
 function createGalleryItem(item) {
 
@@ -1099,6 +1132,8 @@ function createGalleryItem(item) {
 
     return element;
 }
+
+/* AFFICHAGE GALERIE */
 
 function displayGallery(filter = "all") {
 
@@ -1206,7 +1241,7 @@ document.addEventListener("keydown", (event) => {
 
 });
 
-/* ANIMATIONS */
+/* ANIMATIONS DES SECTIONS */
 
 const observer = new IntersectionObserver((entries) => {
 
